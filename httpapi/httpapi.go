@@ -20,6 +20,8 @@ const (
 	CodeInvalidServiceToken = "invalid_service_token"
 	CodeMethodNotAllowed    = "method_not_allowed"
 	CodeNotFound            = "not_found"
+	CodeTooManyAttempts     = "too_many_attempts"
+	CodeUnauthorized        = "unauthorized"
 )
 
 // StatusClientClosed records a request the client abandoned (nginx's 499).
@@ -27,6 +29,9 @@ const StatusClientClosed = 499
 
 // headerRequestID carries the request's ID, kept from the caller when sane.
 const headerRequestID = "X-Request-ID"
+
+// bearerPrefix starts an Authorization header that carries a token.
+const bearerPrefix = "Bearer "
 
 // ErrorWriter answers a request with an error, in the shape the service's API
 // documents.

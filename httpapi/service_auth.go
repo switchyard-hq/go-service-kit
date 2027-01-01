@@ -35,7 +35,7 @@ func NewServiceAuth(token secret.Value) (*ServiceAuth, error) {
 // whatever was sent, and the token is never logged.
 func (a *ServiceAuth) Guard(writeError ErrorWriter, next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		given, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
+		given, ok := strings.CutPrefix(r.Header.Get("Authorization"), bearerPrefix)
 		if !ok || subtle.ConstantTimeCompare([]byte(given), a.token) != 1 {
 			writeError(w, http.StatusUnauthorized, CodeInvalidServiceToken, "a valid service token is required")
 			return

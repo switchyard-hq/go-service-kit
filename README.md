@@ -16,7 +16,7 @@
 | `telemetry` | Traces and logs exported over OTLP/HTTP |
 | `prometheusmetrics` | The Prometheus registry, `/metrics`, the HTTP request metrics, and a factory for the service's own |
 | `httpserver` | Graceful shutdown, `/health` and `/ready`, the client's address behind the edge, a private pprof port |
-| `httpapi` | Request IDs, access log, tracing, panic recovery, errors in the service's shape, the service-token guard, Swagger UI |
+| `httpapi` | Request IDs, access log, tracing, panic recovery, errors in the service's shape, the admin-token and service-token guards, Swagger UI |
 | `kafka` | Connections, producers and topics |
 | `postgrespool` | PostgreSQL connection pools and migrations |
 | `buildinfo` | The revision a binary was built from |
