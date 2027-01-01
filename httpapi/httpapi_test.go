@@ -218,7 +218,7 @@ func TestServiceAuth_Guard(t *testing.T) {
 	t.Parallel()
 	const token = "a-service-token-of-32-characters!"
 	_, err := NewServiceAuth("short")
-	require.ErrorIs(t, err, ErrWeakServiceToken)
+	require.ErrorIs(t, err, errWeakServiceToken)
 	auth, err := NewServiceAuth(token)
 	require.NoError(t, err)
 	guarded := auth.Guard(writeTestError, func(w http.ResponseWriter, _ *http.Request) {
@@ -239,7 +239,7 @@ func TestServiceAuth_Guard(t *testing.T) {
 			answer := call(t, guarded, http.MethodGet, "/internal", "Authorization", test.authorization)
 			assert.Equal(t, test.status, answer.Code)
 			refused := test.status == http.StatusUnauthorized
-			assert.Equal(t, refused, strings.Contains(answer.Body.String(), CodeInvalidServiceToken))
+			assert.Equal(t, refused, strings.Contains(answer.Body.String(), codeInvalidServiceToken))
 		})
 	}
 }

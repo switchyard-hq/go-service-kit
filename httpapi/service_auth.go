@@ -12,8 +12,8 @@ import (
 // minServiceTokenLength keeps the shared service token unguessable.
 const minServiceTokenLength = 32
 
-// ErrWeakServiceToken means the configured service token is too short to resist guessing.
-var ErrWeakServiceToken = errors.New("service token must be at least 32 characters")
+// errWeakServiceToken means the configured service token is too short to resist guessing.
+var errWeakServiceToken = errors.New("service token must be at least 32 characters")
 
 // ServiceAuth guards an internal API: only other Switchyard services, which
 // share the service token, may call it. The edge never routes /internal/,
@@ -25,7 +25,7 @@ type ServiceAuth struct {
 // NewServiceAuth returns the guard for token.
 func NewServiceAuth(token secret.Value) (*ServiceAuth, error) {
 	if len(token.Reveal()) < minServiceTokenLength {
-		return nil, ErrWeakServiceToken
+		return nil, errWeakServiceToken
 	}
 	return &ServiceAuth{token: []byte(token.Reveal())}, nil
 }
@@ -37,7 +37,7 @@ func (a *ServiceAuth) Guard(writeError ErrorWriter, next http.HandlerFunc) http.
 	return func(w http.ResponseWriter, r *http.Request) {
 		given, ok := strings.CutPrefix(r.Header.Get("Authorization"), bearerPrefix)
 		if !ok || subtle.ConstantTimeCompare([]byte(given), a.token) != 1 {
-			writeError(w, http.StatusUnauthorized, CodeInvalidServiceToken, "a valid service token is required")
+			writeError(w, http.StatusUnauthorized, codeInvalidServiceToken, "a valid service token is required")
 			return
 		}
 		next(w, r)

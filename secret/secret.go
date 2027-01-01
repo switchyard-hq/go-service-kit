@@ -12,8 +12,8 @@ import (
 // Redacted is printed wherever a secret value would otherwise appear.
 const Redacted = "[REDACTED]"
 
-// ErrMissing reports that a required secret is not set or is empty.
-var ErrMissing = errors.New("missing secret")
+// errMissing reports that a required secret is not set or is empty.
+var errMissing = errors.New("missing secret")
 
 // Value is a credential that prints as [REDACTED]; Reveal returns the value.
 type Value string
@@ -50,7 +50,7 @@ func Load(getenv func(string) string, envName string) (Value, error) {
 func requireNonEmpty(name, value string) (Value, error) {
 	value = strings.TrimSpace(value)
 	if value == "" {
-		return "", fmt.Errorf("%s: %w", name, ErrMissing)
+		return "", fmt.Errorf("%s: %w", name, errMissing)
 	}
 	return Value(value), nil
 }

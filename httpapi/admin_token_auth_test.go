@@ -75,7 +75,7 @@ func checkToken(t *testing.T, auth *AdminTokenAuth, header string) *httptest.Res
 func TestAdminTokenAuth_RequiresTheToken(t *testing.T) {
 	t.Parallel()
 	_, err := NewAdminTokenAuth("short", 0, nil, time.Now, nil)
-	require.ErrorIs(t, err, ErrWeakAdminToken)
+	require.ErrorIs(t, err, errWeakAdminToken)
 	audit := &fakeAuditor{}
 	auth := newTestAdminAuth(t, audit, &testClock{now: time.Now()}, &bytes.Buffer{})
 

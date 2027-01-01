@@ -45,7 +45,7 @@ func TestLoad_ErrorsOnEmptyFile(t *testing.T) {
 	t.Parallel()
 	getenv := env(map[string]string{testSecretName + "_FILE": writeSecretFile(t, "  \n")})
 	_, err := Load(getenv, testSecretName)
-	assert.ErrorIs(t, err, ErrMissing)
+	assert.ErrorIs(t, err, errMissing)
 }
 
 func mustJSON(t *testing.T, v any) string {

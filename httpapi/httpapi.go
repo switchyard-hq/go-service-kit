@@ -17,7 +17,7 @@ import (
 // Codes of the errors this package answers itself.
 const (
 	CodeInternal            = "internal_error"
-	CodeInvalidServiceToken = "invalid_service_token"
+	codeInvalidServiceToken = "invalid_service_token"
 	CodeMethodNotAllowed    = "method_not_allowed"
 	CodeNotFound            = "not_found"
 	CodeTooManyAttempts     = "too_many_attempts"

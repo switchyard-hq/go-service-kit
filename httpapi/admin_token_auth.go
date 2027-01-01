@@ -27,8 +27,8 @@ const (
 	pruneFailuresOver = 1024
 )
 
-// ErrWeakAdminToken means the configured admin token is too short.
-var ErrWeakAdminToken = errors.New("admin token must be at least 32 characters")
+// errWeakAdminToken means the configured admin token is too short.
+var errWeakAdminToken = errors.New("admin token must be at least 32 characters")
 
 // AuthFailureAuditor records failed admin logins.
 type AuthFailureAuditor interface {
@@ -60,7 +60,7 @@ func NewAdminTokenAuth(
 	token secret.Value, maxFailures int, auditor AuthFailureAuditor, now func() time.Time, logger *slog.Logger,
 ) (*AdminTokenAuth, error) {
 	if len(token.Reveal()) < minAdminTokenLength {
-		return nil, ErrWeakAdminToken
+		return nil, errWeakAdminToken
 	}
 	if maxFailures <= 0 {
 		maxFailures = defaultMaxAuthFailures
