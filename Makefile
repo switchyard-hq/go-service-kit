@@ -5,6 +5,8 @@ SHELL := sh
 GO    ?= go
 COMMA := ,
 
+# ---- Settings: override on the command line, e.g. make test RACE=-race ------
+
 # Lowest total test coverage allowed, in percent.
 COVER_MIN ?= 80
 # Set to -race to run tests with the race detector (needs cgo and a C compiler).
@@ -14,10 +16,14 @@ INTEGRATION_PKGS = $(sort $(dir $(shell grep -rl --include='*_test.go' '^//go:bu
 
 .PHONY: help all fmt tidy lint test test-integration cover clean
 
+# ---- Everyday ---------------------------------------------------------------
+
 help: ## List the targets.
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
 
 all: clean tidy lint test test-integration cover ## Everything a PR needs (needs Docker).
+
+# ---- Code -------------------------------------------------------------------
 
 fmt: ## Format the code.
 	golangci-lint fmt
@@ -27,6 +33,8 @@ tidy: ## Tidy go.mod and go.sum.
 
 lint: ## Run every linter, test files included.
 	golangci-lint run --build-tags=integration
+
+# ---- Tests ------------------------------------------------------------------
 
 test: ## Unit tests; coverage data in coverage/unit.
 	@rm -rf coverage/unit && mkdir -p coverage/unit
