@@ -1,0 +1,22 @@
+# Private planning documents
+.claude/
+
+# Test coverage output (make test, make cover)
+/coverage/
+
+# Local secrets; never committed
+.env
+.env.*
+*.env
+*.pem
+
+# Test binaries and profiles (go test -c, -cpuprofile)
+*.test
+*.prof
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
