@@ -27,8 +27,8 @@ const (
 // StatusClientClosed records a request the client abandoned (nginx's 499).
 const StatusClientClosed = 499
 
-// headerRequestID carries the request's ID, kept from the caller when sane.
-const headerRequestID = "X-Request-ID"
+// HeaderRequestID carries the request's ID, kept from the caller when sane.
+const HeaderRequestID = "X-Request-ID"
 
 // bearerPrefix starts an Authorization header that carries a token.
 const bearerPrefix = "Bearer "
@@ -92,12 +92,12 @@ func WriteJSON(w http.ResponseWriter, status int, body any) {
 func withRequestID(next http.Handler) http.Handler {
 	saneID := regexp.MustCompile(`^[A-Za-z0-9._-]{1,128}$`)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		id := r.Header.Get(headerRequestID)
+		id := r.Header.Get(HeaderRequestID)
 		if !saneID.MatchString(id) {
 			id = rand.Text()
-			r.Header.Set(headerRequestID, id)
+			r.Header.Set(HeaderRequestID, id)
 		}
-		w.Header().Set(headerRequestID, id)
+		w.Header().Set(HeaderRequestID, id)
 		next.ServeHTTP(w, r)
 	})
 }
@@ -117,7 +117,7 @@ func withAccessLog(logger *slog.Logger, quiet []string, next http.Handler) http.
 			slog.String("path", r.URL.Path),
 			slog.Int("status", recorder.statusOrOK()),
 			slog.Int64("duration_ms", time.Since(start).Milliseconds()),
-			slog.String("request_id", r.Header.Get(headerRequestID)),
+			slog.String("request_id", r.Header.Get(HeaderRequestID)),
 		)
 	})
 }
