@@ -85,9 +85,9 @@ type Server struct {
 	TrustedProxies []string `yaml:"trusted_proxies"`
 }
 
-// Load decodes into dst the file args name with -config, else the one of the
+// Load decodes into destination the file args name with -config, else the one of the
 // PROFILE in the environment, and returns its path. Unknown keys are errors.
-func Load(binary string, args []string, getenv func(string) string, dst any) (string, error) {
+func Load(binary string, args []string, getenv func(string) string, destination any) (string, error) {
 	profile := getenv(envProfile)
 	if profile == "" {
 		profile = defaultProfile
@@ -100,7 +100,7 @@ func Load(binary string, args []string, getenv func(string) string, dst any) (st
 	if flags.NArg() > 0 {
 		return "", fmt.Errorf("%w: %v", errUnexpectedArgs, flags.Args())
 	}
-	return *path, loadYAML(*path, dst)
+	return *path, loadYAML(*path, destination)
 }
 
 // CheckURL reports a value that is not an absolute http(s) URL; key names the
@@ -182,15 +182,15 @@ func (s Server) validate() []error {
 	return errs
 }
 
-// loadYAML decodes the YAML file at path into dst; an empty file is valid.
-func loadYAML(path string, dst any) error {
+// loadYAML decodes the YAML file at path into destination; an empty file is valid.
+func loadYAML(path string, destination any) error {
 	data, err := os.ReadFile(path) //nolint:gosec // path comes from the operator's -config flag
 	if err != nil {
 		return fmt.Errorf("read config %s: %w", path, err)
 	}
 	decoder := yaml.NewDecoder(bytes.NewReader(data))
 	decoder.KnownFields(true)
-	if err := decoder.Decode(dst); err != nil && !errors.Is(err, io.EOF) {
+	if err := decoder.Decode(destination); err != nil && !errors.Is(err, io.EOF) {
 		return fmt.Errorf("decode config %s: %w", path, err)
 	}
 	return nil

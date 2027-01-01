@@ -28,20 +28,20 @@ func TestWithClientAddress(t *testing.T) {
 		"edge with a bad header":  {trusted: edge, peer: edgePeer, header: "not-an-ip", want: "172.28.0.5:41000"},
 		"no trusted proxies":      {peer: edgePeer, header: "203.0.113.7", want: "172.28.0.5:41000"},
 	}
-	for name, tc := range tests {
+	for name, testCase := range tests {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			var seen string
-			handler := withClientAddress(tc.trusted, http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+			handler := withClientAddress(testCase.trusted, http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
 				seen = r.RemoteAddr
 			}))
 			request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/", nil)
-			request.RemoteAddr = tc.peer
-			if tc.header != "" {
-				request.Header.Set("X-Real-IP", tc.header)
+			request.RemoteAddr = testCase.peer
+			if testCase.header != "" {
+				request.Header.Set("X-Real-IP", testCase.header)
 			}
 			handler.ServeHTTP(httptest.NewRecorder(), request)
-			assert.Equal(t, tc.want, seen)
+			assert.Equal(t, testCase.want, seen)
 		})
 	}
 }
