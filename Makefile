@@ -8,7 +8,7 @@ COMMA := ,
 # ---- Settings: override on the command line, e.g. make test RACE=-race ------
 
 # Lowest total test coverage allowed, in percent.
-COVER_MIN ?= 80
+COVER_MIN ?= 90
 # Set to -race to run tests with the race detector (needs cgo and a C compiler).
 RACE ?=
 # Packages with integration tests (//go:build integration).

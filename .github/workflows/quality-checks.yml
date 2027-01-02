@@ -144,7 +144,7 @@ jobs:
         with:
           name: coverage-integration
           path: coverage/integration
-      - name: Merge unit and integration coverage and enforce 80% overall
+      - name: Merge unit and integration coverage and enforce 90% overall
         run: make cover
       - name: Run SonarQube analysis
         uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0

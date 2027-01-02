@@ -59,7 +59,7 @@ Go 1.27, golangci-lint and Docker (for integration tests). `make help` lists eve
 make all              # tidy, lint, unit and integration tests, coverage: everything a PR needs
 make test             # unit tests, no Docker
 make test-integration # Kafka and PostgreSQL packages against real containers
-make cover            # unit and integration coverage merged; fails under 80%
+make cover            # unit and integration coverage merged; fails under 90%
 ```
 
 To try a change in a service before releasing it, run `go work init . ../go-service-kit` in the service (never commit `go.work`).
